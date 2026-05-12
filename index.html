@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surprise for Brother</title>
+    <style>
+        body {
+            background-color: #000;
+            color: #0f0;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        #terminal {
+            width: 100%;
+            max-width: 800px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .yellow { color: #f1c40f; }
+        .cyan { color: #00e5ff; }
+        .pink { color: #ff00ff; }
+        .red { color: #ff3e3e; }
+
+        #rain-container {
+            font-weight: bold;
+            line-height: 1.5;
+        }
+
+        .reveal-box {
+            border: 2px solid #fff;
+            padding: 20px;
+            text-align: center;
+            margin-top: 20px;
+            display: none;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        button {
+            background: #0f0;
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="terminal"></div>
+<div id="rain-container"></div>
+<div id="reveal" class="reveal-box"></div>
+<button id="startBtn">ACTIVATE SERVER</button>
+
+<script>
+    const terminal = document.getElementById('terminal');
+    const rainContainer = document.getElementById('rain-container');
+    const reveal = document.getElementById('reveal');
+    const startBtn = document.getElementById('startBtn');
+
+    const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+    async function typePrint(text, color = "", delay = 40) {
+        const span = document.createElement('span');
+        if (color) span.className = color;
+        terminal.appendChild(span);
+        for (let char of text) {
+            span.textContent += char;
+            await sleep(delay);
+        }
+        terminal.appendChild(document.createElement('br'));
+    }
+
+    async function animeLoading() {
+        const frames = ["(◣_◢)", "( •_•)", "( •_•)>⌐■-■", "(⌐■_■)"];
+        const loadingSpan = document.createElement('span');
+        terminal.appendChild(loadingSpan);
+        
+        await typePrint("\n[!] DETECTING POTENTIAL HOKAGE LEVEL ENERGY...", "yellow");
+        
+        for (let i = 0; i < 3; i++) {
+            for (let f of frames) {
+                loadingSpan.textContent = `Scanning Soul: ${f}  `;
+                await sleep(300);
+            }
+        }
+        loadingSpan.textContent = "Scanning Complete! ✅\n";
+    }
+
+    async function cosmicMotivationRain() {
+        const elements = ["⚡", "🔥", "⚛️", "🧠", "🌌", "🧬", "👊", "🍥", "⚔️", "👑"];
+        const quotes = ["NEVER GIVE UP!", "BELIEVE IT!", "SHINZO WO SASAGEYO!", "TATAKAE!", "LIMIT BREAK!", "MATRIX GENIUS!", "FUTURE DATA SCIENTIST", "STARDUST SOUL"];
+        
+        for (let i = 0; i < 60; i++) {
+            const col = Array.from({length: 5}, () => elements[Math.floor(Math.random() * elements.length)]).join(" ");
+            const text = quotes[Math.floor(Math.random() * quotes.length)];
+            const div = document.createElement('div');
+            div.innerHTML = `<span class="yellow">${col}</span> &nbsp;&nbsp; <span class="cyan">${text}</span> &nbsp;&nbsp; <span class="yellow">${col}</span>`;
+            rainContainer.appendChild(div);
+            window.scrollTo(0, document.body.scrollHeight);
+            await sleep(80);
+        }
+    }
+
+    async function bigReveal() {
+        rainContainer.style.display = 'none';
+        terminal.style.display = 'none';
+        reveal.style.display = 'block';
+        
+        const content = `
+            <h2 class="red">============================================================</h2>
+            <h1 class="yellow">🔥 HAPPY BIRTHDAY, MY BROTHER! 🔥</h1>
+            <h2 class="red">============================================================</h2>
+            <p>Tu koi normal configuration of atoms nahi hai...<br>
+            App ek <b class="cyan">'SUPER HUMAN'</b> hai! 🧬✨</p>
+            <p>Physics ke laws app pe apply nahi hote,<br>
+            kyunki app ki WILLPOWER ke aage Entropy bhi haar maan jaye.</p>
+            <p class="pink">Science se dimaag lagao, Philosophy se dil chalao,<br>
+            Aur Anime se Seekho ki...<br>
+            "Koshish karne walon ki kabhi haar nahi hoti!" ⚔️</p>
+            <h2 class="cyan">🍥 BELIEVE IT! 🍥 | 🔭 DISCOVER IT! 🔭 | 🧠 CRACK IT! 🧠</h2>
+        `;
+        reveal.innerHTML = content;
+    }
+
+    async function bachkaniMasti() {
+        const masti = [
+            "\nChecking for Party-Vibe Error...",
+            "Error 404: Cake Not Found in Code! 🎂",
+            "Solution: Ab asli wala cake khilo jaldi! 🏃💨",
+            "Warning: If no party, I will see your insta story! 😂"
+        ];
+        for (let m of masti) {
+            await typePrint(m, "cyan", 60);
+            await sleep(800);
+        }
+    }
+
+    startBtn.addEventListener('click', async () => {
+        startBtn.style.display = 'none';
+        await typePrint(">>> ACCESSING THE ARCHITECT'S SERVER...", "cyan", 80);
+        await sleep(1000);
+        await typePrint(">>> SUBJECT: A VERY SPECIAL HUMAN BEING.", "cyan", 80);
+        await animeLoading();
+        
+        await typePrint("\n--- ANALYZING MOTIVATIONAL FREQUENCY ---", "pink");
+        await cosmic_motivation_rain();
+        
+        await bigReveal();
+        await bachkaniMasti();
+        
+        await typePrint("\n🎊🎊🎊🎊🎊🎊🎊🎊🎊🎊🎊🎊🎊🎊🎊", "yellow");
+        await typePrint("HAPPY BIRTHDAY! AB JAAKE MAZE KARO!🚀", "red", 100);
+        await typePrint("🎊🎊🎊🎊🎊🎊🎊🎊🎊🎊🎊🎊🎊🎊🎊", "yellow");
+    });
+</script>
+
+</body>
+</html>
